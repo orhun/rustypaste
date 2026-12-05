@@ -53,13 +53,13 @@ some text
   * [Server](#server)
     * [Authentication](#authentication)
     * [List endpoint](#list-endpoint)
-    * [Allow RFC1918 for remote URLs](#allow-rfc1918-for-remote-urls)
     * [HTML Form](#html-form)
     * [Docker](#docker)
     * [Nginx](#nginx)
   * [Third Party Clients](#third-party-clients)
   * [Contributing](#contributing)
     * [License](#license)
+  * [Allow RFC1918 for remote URLs](#allow-rfc1918-for-remote-urls)
 
 <!-- vim-markdown-toc -->
 
