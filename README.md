@@ -27,38 +27,40 @@ some text
 
 <!-- vim-markdown-toc GFM -->
 
-* [Features](#features)
-* [Installation](#installation)
-  * [From crates.io](#from-cratesio)
-  * [Arch Linux](#arch-linux)
-  * [Alpine Linux](#alpine-linux)
-  * [FreeBSD](#freebsd)
-  * [Binary releases](#binary-releases)
-  * [Build from source](#build-from-source)
-    * [Feature flags](#feature-flags)
-    * [Testing](#testing)
-      * [Unit tests](#unit-tests)
-      * [Test Fixtures](#test-fixtures)
-* [Usage](#usage)
-  * [CLI](#cli)
-    * [Expiration](#expiration)
-    * [One shot files](#one-shot-files)
-    * [One shot URLs](#one-shot-urls)
-    * [Password-protected files](#password-protected-files)
-    * [URL shortening](#url-shortening)
-    * [Paste file from remote URL](#paste-file-from-remote-url)
-    * [Cleaning up expired files](#cleaning-up-expired-files)
-    * [Delete file from server](#delete-file-from-server)
-    * [Override the filename](#override-the-filename)
-  * [Server](#server)
-    * [Authentication](#authentication)
-    * [List endpoint](#list-endpoint)
-    * [HTML Form](#html-form)
-    * [Docker](#docker)
-    * [Nginx](#nginx)
-  * [Third Party Clients](#third-party-clients)
-  * [Contributing](#contributing)
-    * [License](#license)
+- [Features](#features)
+- [Installation](#installation)
+  - [From crates.io](#from-cratesio)
+  - [Arch Linux](#arch-linux)
+  - [Alpine Linux](#alpine-linux)
+  - [FreeBSD](#freebsd)
+  - [Binary releases](#binary-releases)
+  - [Build from source](#build-from-source)
+    - [Feature flags](#feature-flags)
+    - [Testing](#testing)
+      - [Unit tests](#unit-tests)
+      - [Test Fixtures](#test-fixtures)
+- [Usage](#usage)
+  - [CLI](#cli)
+    - [Expiration](#expiration)
+    - [One shot files](#one-shot-files)
+    - [One shot URLs](#one-shot-urls)
+    - [Password-protected files](#password-protected-files)
+    - [URL shortening](#url-shortening)
+    - [Paste file from remote URL](#paste-file-from-remote-url)
+    - [Cleaning up expired files](#cleaning-up-expired-files)
+    - [Delete file from server](#delete-file-from-server)
+    - [Override the filename](#override-the-filename)
+  - [Server](#server)
+    - [Authentication](#authentication)
+    - [MIME handling](#mime-handling)
+    - [List endpoint](#list-endpoint)
+    - [HTML Form](#html-form)
+    - [Docker](#docker)
+    - [Nginx](#nginx)
+    - [Allow RFC1918 for remote URLs](#allow-rfc1918-for-remote-urls)
+  - [Third Party Clients](#third-party-clients)
+  - [Contributing](#contributing)
+    - [License](#license)
 
 <!-- vim-markdown-toc -->
 
@@ -358,12 +360,22 @@ text-like types as `text/plain; charset=utf-8` to avoid script execution.
 
 #### List endpoint
 
-Set `expose_list` to true in [config.toml](./config.toml) to be able to retrieve a JSON formatted list of files in your uploads directory. This will not include oneshot files, oneshot URLs, or URLs.
+Set `expose_list` to true in [config.toml](./config.toml) to be able to retrieve a JSON formatted list of files in your uploads directory.
 
 ```sh
-$ curl "http://<server_address>/list"
+$ curl -s "http://<server_address>/list" |jq
+```
 
-[{"file_name":"accepted-cicada.txt","file_size":241,"expires_at_utc":null}]
+```json
+[
+  {
+    "file_name": "accepted-cicada.txt",
+    "file_size": 241,
+    "item_type": "file",
+    "creation_date_utc": "2026-06-11 20:35:28",
+    "expires_at_utc": "2026-07-03 20:35:28"
+  }
+]
 ```
 
 This route will require an `AUTH_TOKEN` if one is set.
@@ -426,6 +438,15 @@ http {
     client_max_body_size 100M;
 }
 ```
+
+#### Allow RFC1918 for remote URLs
+
+By default rustypaste blocks RFC1918 addresses for remote URLs, because it could lead to an attack vector for SSRF,
+if the server is configured incorrectly.
+However, if RFC1918 addresses are blocked, it is impossible to use rustypaste in a corporate network that uses
+RFC1918 IP ranges to fetch remote URLs within that network.
+Thus one can set `[paste].allow_remote_rfc1918 = true` in the config file.
+Do not use this option, if you make the rustypaste instance accessible from outside the corporate network.
 
 ### Third Party Clients
 
