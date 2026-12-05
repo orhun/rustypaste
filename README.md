@@ -56,10 +56,10 @@ some text
     * [HTML Form](#html-form)
     * [Docker](#docker)
     * [Nginx](#nginx)
+    * [Allow RFC1918 for remote URLs](#allow-rfc1918-for-remote-urls)
   * [Third Party Clients](#third-party-clients)
   * [Contributing](#contributing)
     * [License](#license)
-  * [Allow RFC1918 for remote URLs](#allow-rfc1918-for-remote-urls)
 
 <!-- vim-markdown-toc -->
 
