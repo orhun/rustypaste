@@ -1,3 +1,4 @@
+use actix_multipart::form::tempfile::TempFileConfig;
 use actix_multipart::form::MultipartFormConfig;
 use actix_web::middleware::Logger;
 use actix_web::web::Data;
@@ -71,6 +72,7 @@ fn setup(config_folder: &Path) -> IoResult<(Data<RwLock<Config>>, ServerConfig, 
 
     // Create necessary directories.
     fs::create_dir_all(&server_config.upload_path)?;
+    fs::create_dir_all(server_config.upload_path.join("tmp"))?;
     for paste_type in &[
         PasteType::Url,
         PasteType::Oneshot,
@@ -271,6 +273,7 @@ async fn main() -> IoResult<()> {
             .app_data(Data::clone(&config))
             .app_data(Data::new(http_client))
             .app_data(multipart_config)
+            .app_data(TempFileConfig::default().directory(server_config.upload_path.join("tmp")))
             .wrap(Logger::new(
                 "%{r}a \"%r\" %s %b \"%{Referer}i\" \"%{User-Agent}i\" %T",
             ))
