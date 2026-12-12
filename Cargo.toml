@@ -6,7 +6,6 @@ description = "A minimal file upload/pastebin service"
 authors = ["Orhun Parmaksız <orhunparmaksiz@gmail.com>"]
 license = "MIT"
 readme = "README.md"
-homepage = "https://github.com/orhun/rustypaste"
 repository = "https://github.com/orhun/rustypaste"
 keywords = ["paste", "pastebin", "upload"]
 categories = ["web-programming::http-server"]
