@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.0] - 2026-12-06
+
+> [!IMPORTANT]
+> This is a security release. Please upgrade immediately.
+
+### Changed
+- Option to allow/disallow RFC1918 addresses for remote URLs by @tessus in [#681](https://github.com/orhun/rustypaste/pull/681)
+- Make server.address optional when a socket is set by @lyn1dev in [#676](https://github.com/orhun/rustypaste/pull/676)
+
+### Fixed
+- Upload limit by @tessus in [#683](https://github.com/orhun/rustypaste/pull/683)
+- Do not overwrite url shortcut by @tessus in [#680](https://github.com/orhun/rustypaste/pull/680)
+- Macos 14 no longer available by @tessus in [#677](https://github.com/orhun/rustypaste/pull/677)
+- Return not found for invalid request paths by @orhun
+
+### New Contributors
+- @lyn1dev made their first contribution in [#676](https://github.com/orhun/rustypaste/pull/676)
+
 ## [0.18.2] - 2026-11-08
 
 > [!IMPORTANT]
@@ -1031,6 +1049,7 @@ Under the hood, it checks the SHA256 digest of the uploaded files.
 
 Initial release.
 
+[0.19.0]: https://github.com/orhun/rustypaste/compare/v0.18.2...v0.19.0
 [0.18.2]: https://github.com/orhun/rustypaste/compare/v0.18.1...v0.18.2
 [0.18.1]: https://github.com/orhun/rustypaste/compare/v0.18.0...v0.18.1
 [0.18.0]: https://github.com/orhun/rustypaste/compare/v0.17.0...v0.18.0
