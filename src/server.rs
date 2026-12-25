@@ -144,7 +144,7 @@ async fn index(config: web::Data<RwLock<Config>>) -> Result<HttpResponse, Error>
         .map_err(|_| error::ErrorInternalServerError("cannot acquire config"))?
         .clone();
     let redirect = HttpResponse::Found()
-        .append_header(("Location", env!("CARGO_PKG_HOMEPAGE")))
+        .append_header(("Location", env!("CARGO_PKG_REPOSITORY")))
         .finish();
     if config.server.landing_page.is_some() {
         if config.landing_page.is_none() {
@@ -1101,14 +1101,14 @@ mod tests {
         .await;
         test::call_service(
             &app,
-            get_multipart_request(env!("CARGO_PKG_HOMEPAGE"), "url", "").to_request(),
+            get_multipart_request(env!("CARGO_PKG_REPOSITORY"), "url", "").to_request(),
         )
         .await;
         let filename_oneshot_url = "oneshot_url";
         test::call_service(
             &app,
             get_multipart_request(
-                env!("CARGO_PKG_HOMEPAGE"),
+                env!("CARGO_PKG_REPOSITORY"),
                 filename_oneshot_url,
                 filename_oneshot_url,
             )
@@ -1883,7 +1883,7 @@ mod tests {
 
         let response = test::call_service(
             &app,
-            get_multipart_request(env!("CARGO_PKG_HOMEPAGE"), "url", "").to_request(),
+            get_multipart_request(env!("CARGO_PKG_REPOSITORY"), "url", "").to_request(),
         )
         .await;
         assert_eq!(StatusCode::OK, response.status());
@@ -1986,7 +1986,7 @@ mod tests {
         let response = test::call_service(
             &app,
             get_multipart_request(
-                env!("CARGO_PKG_HOMEPAGE"),
+                env!("CARGO_PKG_REPOSITORY"),
                 oneshot_url_suffix,
                 oneshot_url_suffix,
             )
