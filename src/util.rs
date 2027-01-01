@@ -215,25 +215,33 @@ pub fn safe_path_join<B: AsRef<Path>, P: AsRef<Path>>(base: B, part: P) -> IoRes
 ///
 /// This function is recursive, and will calculate the size of all files and directories.
 /// If a symlink is encountered, the size of the symlink itself is counted, not its target.
+/// The `tmp` directory directly under the given path is excluded.
 ///
 /// Adopted from <https://docs.rs/fs_extra/latest/src/fs_extra/dir.rs.html>
 pub fn get_dir_size(path: &Path) -> IoResult<u64> {
-    let path_metadata = path.symlink_metadata()?;
-    let mut size_in_bytes = 0;
-    if path_metadata.is_dir() {
-        for entry in std::fs::read_dir(path)? {
-            let entry = entry?;
-            let entry_metadata = entry.metadata()?;
-            if entry_metadata.is_dir() {
-                size_in_bytes += get_dir_size(&entry.path())?;
-            } else {
-                size_in_bytes += entry_metadata.len();
+    fn calculate_size(path: &Path, excluded_dir: &Path) -> IoResult<u64> {
+        let metadata = path.symlink_metadata()?;
+        let mut size = 0;
+        if metadata.is_dir() {
+            for entry in std::fs::read_dir(path)? {
+                let entry = entry?;
+                let entry_path = entry.path();
+                if entry_path == excluded_dir {
+                    continue;
+                }
+                let entry_metadata = entry_path.symlink_metadata()?;
+                if entry_metadata.is_dir() {
+                    size += calculate_size(&entry_path, excluded_dir)?;
+                } else {
+                    size += entry_metadata.len();
+                }
             }
+        } else {
+            size = metadata.len();
         }
-    } else {
-        size_in_bytes = path_metadata.len();
+        Ok(size)
     }
-    Ok(size_in_bytes)
+    calculate_size(path, &path.join("tmp"))
 }
 
 /// Validates that the URL uses an allowed scheme and does not resolve to disallowed IPs.

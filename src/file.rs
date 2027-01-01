@@ -23,12 +23,18 @@ pub struct Directory {
 impl<'a> TryFrom<&'a Path> for Directory {
     type Error = ActixError;
     fn try_from(directory: &'a Path) -> Result<Self, Self::Error> {
+        let directory = directory
+            .components()
+            .filter(|component| *component != std::path::Component::CurDir)
+            .collect::<std::path::PathBuf>();
+        let temp_dir = directory.join("tmp");
         let files = glob(directory.join("**").join("*").to_str().ok_or_else(|| {
             error::ErrorInternalServerError("directory contains invalid characters")
         })?)
         .map_err(error::ErrorInternalServerError)?
         .filter_map(Result::ok)
         .filter(|path| !path.is_dir())
+        .filter(|path| !path.starts_with(&temp_dir))
         .filter_map(|path| match OsFile::open(&path) {
             Ok(file) => Some((path, file)),
             _ => None,
