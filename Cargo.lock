@@ -47,9 +47,9 @@ dependencies = [
 
 [[package]]
 name = "actix-http"
-version = "3.23.3"
+version = "3.25.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a4f74f87ab22ee452311b8af50a8260fef3d6bf2fd910275bffd0057304e6bce"
+checksum = "770448076ead16092c394daa258635742e5f4eb923234426cd7afa8bd2836aa8"
 dependencies = [
  "actix-codec",
  "actix-service",
@@ -225,9 +225,9 @@ dependencies = [
 
 [[package]]
 name = "actix-web"
-version = "4.25.0"
+version = "4.25.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69af45a3327f12eb4e92df90d24decf6198d270e91c580acd48699e9dea71033"
+checksum = "d82180843804990ce7f31dea01e07b6f0be55fcf85c73df0711513a90c5bc94f"
 dependencies = [
  "actix-codec",
  "actix-http",
